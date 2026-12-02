@@ -32,7 +32,6 @@ python3 -m http.server 8000
 2. Push this folder to its `main` branch.
 3. Under Settings → Pages, choose "Deploy from a branch", with branch `main` and folder `/`.
 
-Until the paper is public, the page does not mention it: the Paper button, the Cite section (with its nav link), and
-the paper's section numbers on the experiment cards were removed on 2026-11-19. To restore them, copy them back from
-commit 233187c and add the arXiv link and identifier. The Code button stays disabled and marked "soon" until the code
+The paper is on arXiv as 2611.38308 (v1, 2026-11-27). The Paper button and the Cite section (with its nav link) link
+to it. The paper's section numbers on the experiment cards, removed on 2026-11-19, are not restored. The Code button stays disabled and marked "soon" until the code
 is public.
