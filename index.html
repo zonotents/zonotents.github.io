@@ -33,7 +33,7 @@
 
 <nav class="toc" aria-label="Sections">
   <div class="wrap">
-    <a href="#zonotent">What is a zonotent?</a>
+    <a href="#zonotent">Definition</a>
     <a href="#background">Background</a>
     <a href="#video">Video</a>
     <a href="#minkowski">Minkowski sums</a>
@@ -51,7 +51,7 @@
 <section id="zonotent" style="border-top:0">
   <div class="wrap">
     <div class="prose">
-      <h2>What is a zonotent?</h2>
+      <h2>Definition of a zonotent</h2>
       <p>
         A zonotope is a convex, centrally symmetric polytope with center <span class="m">c</span> and generators
         given by the columns of a matrix <span class="m">G</span>:
@@ -63,7 +63,7 @@
         systems, and both operations need only matrix arithmetic. Zonotopes are therefore a common robust
         representation of the reachable states. A <strong>zonotent</strong> treats <span class="m">Z</span> as
         the support of a probability density <span class="m">f</span>, which integrates to 1 over <span class="m">Z</span>.
-        Roughly speaking, the density says which states of <span class="m">Z</span> are likely. A
+        Roughly speaking, the density describes how likely each state in <span class="m">Z</span> is. A
         <strong>Gaussian zonotent</strong> puts a scaled Gaussian, truncated to <span class="m">Z</span>, on top of a uniform wall:
       </p>
       <div class="math-block"><span class="md">f(x) = w + \alpha\,\mathcal N(x;\mu,\Sigma)\ \text{ on } Z,</span><span class="md">w = \frac{\eta}{\operatorname{vol}(Z)},\qquad \alpha = \frac{1-\eta}{\nu(Z)},</span><span class="md">\nu(Z) = \int_Z \mathcal N(x;\mu,\Sigma)\,dx.</span></div>
@@ -103,7 +103,7 @@
         <div class="legend"><span><i class="sw" style="background:var(--blue)"></i>density</span><span><i class="ln"></i>support <i>Z</i></span><span><i class="ln dash"></i>2&sigma; of own moments</span></div>
       </div>
     </div>
-    <p class="demo-foot">Every random sample lies in <i>Z</i>, and the Gaussian's share of the probability sits near the mode, so lowering the wall share moves more of it there. Drag <i>&mu;</i> outside <i>Z</i>, and the density then peaks at the point of <i>Z</i> nearest <i>&mu;</i> in the Mahalanobis distance. The handle stops 5 standard deviations from <i>Z</i>, where the Gaussian's mass on <i>Z</i> is still large enough to compute with.</p>
+    <p class="demo-foot">Every random sample lies in <i>Z</i>, and the Gaussian's share of the probability is concentrated near the mode, so more of the probability is near the mode as the wall share decreases. Drag <i>&mu;</i> outside <i>Z</i>, and the density then peaks at the point of <i>Z</i> nearest <i>&mu;</i> in the Mahalanobis distance. The handle stops 5 standard deviations from <i>Z</i>, where the Gaussian's mass on <i>Z</i> is still large enough to compute with.</p>
   </div>
 </section>
 
@@ -113,29 +113,29 @@
     <p>
       Reachability analysis typically propagates robust sets such as zonotopes, which bound the reachable states but
       assign no probability to them. Gaussians assign probability, but since they are unbounded, some of it falls on
-      states the system can never reach. A Gaussian zonotent benefits both representations, since it keeps the
-      physical bounds of the zonotope while its density shows which reachable states are likely.
+      states the system can never reach. A Gaussian zonotent combines the benefits of both representations, since it has the
+      physical bounds of the zonotope while its density describes which reachable states are likely.
     </p>
     <p>
       Each step of reachability analysis appends the generators of the noise to the zonotope, so the cost of computing
       with it grows over time. The number of generators per dimension, called the <em>order</em> of the zonotope, is
-      usually reduced by replacing the zonotope with a larger one that has fewer generators, and conservatism enters
-      here, because the added unreachable states compound over many steps. <strong>Probabilistic order
-      reduction</strong>, our main contribution, instead uses the density to discard regions that hold at most a
-      chosen share of the probability, called the budget. It also bounds the change in any probability
+      usually reduced by replacing the zonotope with a larger one that has fewer generators. This is where conservatism
+      enters, because the added unreachable states compound over many steps. In <strong>probabilistic order
+      reduction</strong>, our main contribution, we instead use the density to discard regions that hold at most a
+      chosen share of the probability, called the budget. The budget also bounds the change in any probability
       computed afterward. For example, a sum of twenty disturbances, each uniform on [&minus;1, 1], is supported on
       [&minus;20, 20] but leaves [&minus;10, 10] with probability below 10<sup>&minus;4</sup>.
     </p>
     <p>
       In numerical experiments on uncertain linear systems, Gaussian zonotents matched Monte Carlo estimates of
-      collision probabilities as closely as untruncated Gaussians, and with uniform noise came much closer to simulation
-      than the bounds of probabilistic zonotopes. These probabilities are approximate. For
+      collision probabilities as closely as untruncated Gaussians. With uniform noise, they also came much closer to
+      simulation than the bounds of probabilistic zonotopes. However, these probabilities are approximate. For
       guarantees, we propagate a <strong>Gaussian overbound</strong>, a Gaussian zonotent whose density lies above that
-      of the true state. From it, we bound the probability that the true state ever leaves a sequence of sets, such as
+      of the true state. We then bound the probability that the true state ever leaves a sequence of sets, such as
       reduced supports or the states in which the system is safe. For the true system, this <strong>first-exit
       bound</strong> certified a robot's path through a gap 42% narrower than the one the exact reachable zonotope
-      certifies. In a linear slosh model, it also bounded the probability that a sliding cup of water spills when the
-      fill depth is unknown, while accepting motions that worst-case reachability rejected.
+      certifies. We also used this approach to bound the probability that a sliding cup of water spills when the
+      fill depth is unknown. With this bound, we can choose slides in a linear slosh model that worst-case reachability rules out.
     </p>
   </div>
 </section>
@@ -148,9 +148,9 @@
       <h2>Zonotents can bound the chance the water spills</h2>
       <p>
         A cup of water slides 40&nbsp;cm across a table along a minimum-jerk path that takes &tau; seconds, and its
-        fill depth is unknown (7.5 to 8.5&nbsp;cm). A zonotope alone contains every state the slosh model can reach,
-        so it flags a spill even for slides that almost never spill. The density of a zonotent shows that those states
-        are unlikely, and a first-exit bound on a Gaussian overbound bounds the probability that the water spills at
+        fill depth is unknown (7.5 to 8.5&nbsp;cm). A zonotope contains every state the slosh model can reach,
+        so with a zonotope alone, we cannot rule out a spill even for slides that almost never spill. With the density of a zonotent,
+        we can also compute how unlikely those states are. In particular, we use a first-exit bound on a Gaussian overbound to bound the probability that the water spills at
         any time during the slide. A planner can then pick the fastest slide that meets a risk budget (e.g., at most a 1% chance of spilling). The
         fluid is simulated in 3D with Basilisk, and the simulation plays at quarter speed.
       </p>
@@ -188,12 +188,12 @@
       <p>
         Adding independent noise <span class="m">Y</span> to a state <span class="m">X</span> takes the Minkowski sum
         <span class="m">Z_1 \oplus Z_2</span> of the supports, and the density of <span class="m">X+Y</span> is the
-        convolution of the two densities, which is not a Gaussian zonotent. So that propagation stays within the family,
-        the convolution is approximated by the <strong>moment-matched sum</strong>. This is a Gaussian zonotent on <span class="m">Z_1 \oplus Z_2</span> with no wall, and its own mean and covariance are
+        convolution of the two densities, which is not a Gaussian zonotent. To stay within the family during propagation,
+        we approximate the convolution by the <strong>moment-matched sum</strong>. This is a Gaussian zonotent on <span class="m">Z_1 \oplus Z_2</span> with no wall, and its own mean and covariance are
         exactly those of <span class="m">X+Y</span>, namely <span class="m">\hat\mu_1+\hat\mu_2</span> and
-        <span class="m">\hat\Sigma_1+\hat\Sigma_2</span>. In the demo, its parameters are found by a fixed-point
-        iteration. In higher dimensions, where that iteration is costly, the sum under mild truncation sets
-        them to the target mean and covariance directly. Note that the moment-matched sum carries no guarantee, so the demo compares it with the exact convolution.
+        <span class="m">\hat\Sigma_1+\hat\Sigma_2</span>. In the demo, we find its parameters by a fixed-point
+        iteration. In higher dimensions, where that iteration is costly, we use the sum under mild truncation (i.e., each support cuts off little of its Gaussian), which sets
+        them to the target mean and covariance directly. The moment-matched sum has no guarantee, so we compare it with the exact convolution in the demo.
       </p>
     </div>
     <div class="demo" id="demo-minkowski">
@@ -216,7 +216,7 @@
         <div class="legend"><span><i class="sw" style="background:var(--blue)"></i>density</span><span><i class="sw" style="background:var(--red)"></i>matched &gt; exact</span><span><i class="sw" style="background:var(--purple)"></i>matched &lt; exact</span></div>
       </div>
     </div>
-    <p class="demo-foot">The exact convolution is computed in closed form at each point of a grid. Across five test pairs, the <i>L</i><sup>1</sup> distance was 0.025 to 0.09 for Gaussian pairs and 0.12 and 0.37 with a uniform input. The sum is farthest for a uniform plus a narrow Gaussian, whose convolution has a flat top that no Gaussian follows.</p>
+    <p class="demo-foot">The exact convolution is computed in closed form at each point of a grid. Across five test pairs, the <i>L</i><sup>1</sup> distance was 0.025 to 0.09 for Gaussian pairs and 0.12 and 0.37 with a uniform input. The sum is farthest for a uniform plus a narrow Gaussian, because the convolution has a flat top that a Gaussian cannot match.</p>
   </div>
 </section>
 
@@ -227,13 +227,13 @@
       <p>
         Every Minkowski sum adds generators, so the support of <span class="m">x_{t+1} = A x_t + d_t</span> after
         <span class="m">t</span> steps has <span class="m">2 + 3t</span> generators in the system below. Classical order
-        reduction encloses the zonotope in one of lower order, which can only grow the support. A density instead allows
-        parts of the support that carry little probability to be discarded, up to a budget <span class="m">\zeta</span>, in three forms:
+        reduction encloses the zonotope in one of lower order, which can only grow the support. With a density, we can instead
+        discard parts of the support that hold little probability, up to a budget <span class="m">\zeta</span>. We do so in three forms:
       </p>
       <ul>
         <li><strong>Outer</strong>: the reduced support <span class="m">Z'</span> contains <span class="m">Z</span>, so it keeps every reachable state and all of the probability, and conservatism enters only through the added volume. Here, we use the interval hull of <span class="m">Z</span> in the whitened frame of <span class="m">\Sigma</span>.</li>
         <li><strong>Inner</strong>: the reduced support <span class="m">Z'</span> lies inside <span class="m">Z</span> and keeps <span class="m">\int_{Z'} f \ge 1-\zeta</span>. Every probability <span class="m">\int_U f</span> is then bounded as <span class="m">\int_{U\cap Z'} f \le \int_U f \le \int_{U\cap Z'} f + \zeta</span>. Here, a maximum-volume template is centered at the mode (or at <span class="m">c</span> when the mode is on the boundary of <span class="m">Z</span>) and shrunk to the budget. Note that this reduction misses its budget when the template holds less than <span class="m">1-\zeta</span> of the mass.</li>
-        <li><strong>Free</strong>: the reduced support is the confidence parallelotope <span class="m">Z(\mu, r_\zeta L)</span> with <span class="m">\Sigma = LL^\top</span>, which is computed in closed form and needs neither contain nor lie inside <span class="m">Z</span>. When <span class="m">Z</span> is symmetric about <span class="m">\mu</span>, the Gaussian correlation inequality certifies that it keeps <span class="m">1-\zeta</span> of the probability.</li>
+        <li><strong>Free</strong>: the reduced support is the confidence parallelotope <span class="m">Z(\mu, r_\zeta L)</span> with <span class="m">\Sigma = LL^\top</span>, which we compute in closed form. This parallelotope need not contain <span class="m">Z</span> or lie inside it. When <span class="m">Z</span> is symmetric about <span class="m">\mu</span>, the Gaussian correlation inequality guarantees that the reduced support keeps at least <span class="m">1-\zeta</span> of the probability.</li>
       </ul>
     </div>
     <figure style="max-width:46rem;margin-inline:auto">
@@ -303,7 +303,7 @@
   <div class="wrap">
     <div class="prose">
       <h2>Experiments</h2>
-      <p>Q1 shows how and when to use each order reduction as the dimension grows. Q2 and Q3 check probabilities without a guarantee against Monte Carlo simulation. Q4 and Q5 test bounds that hold through first exit, for the true system in Q4 and at every fill depth of a linear slosh model in Q5.</p>
+      <p>In Q1, we study how and when to use each order reduction as the dimension grows. In Q2 and Q3, we compare approximate probabilities, which have no guarantee, with Monte Carlo simulation. In Q4 and Q5, we test guaranteed bounds based on first exit, for the true system in Q4 and at every fill depth of a linear slosh model in Q5.</p>
     </div>
 
     <article class="exp" id="q1">
@@ -316,9 +316,9 @@
           <li>The <strong>free</strong> reduction met its budget at every step, in every dimension, and with both noise models, in 1 to 2&nbsp;ms per reduction (lowest kept share 0.99894 among 240).</li>
           <li><strong>Outer</strong> reductions keep every state, but their volume compounds. With truncated Gaussian noise in &#8477;<sup>10</sup>, the enclosing parallelotope reached 1.4&times;10<sup>12</sup> times the 99.9% confidence ellipsoid, and the PCA reduction 7.4&times;10<sup>19</sup>.</li>
           <li><strong>Inner</strong> reductions met their budgets only in low dimensions. The mass template took 0.05 to 2.8&nbsp;s per reduction from &#8477;<sup>2</sup> to &#8477;<sup>4</sup> and timed out from &#8477;<sup>6</sup> on, and with uniform noise every inner reduction missed its budget at every step from &#8477;<sup>3</sup> on.</li>
-          <li>Every moment-matched sum under mild truncation took at most 40&nbsp;ms, on supports with up to 210 generators in &#8477;<sup>10</sup>, whereas the Gaussian mass of a zonotope finished within 60&nbsp;s only for few generators beyond &#8477;<sup>4</sup>.</li>
+          <li>Every moment-matched sum under mild truncation took at most 40&nbsp;ms, on supports with up to 210 generators in &#8477;<sup>10</sup>, whereas beyond &#8477;<sup>4</sup>, computing the Gaussian mass of a zonotope finished within 60&nbsp;s only when the zonotope had few generators.</li>
         </ul>
-        <p>For a practitioner, the free reduction is the default beyond &#8477;<sup>2</sup>, since it met its budget in every dimension within 2&nbsp;ms. The inner reductions, which keep the support inside the reachable set, are worth their cost only in low dimensions and with noise close to a truncated Gaussian.</p>
+        <p>Beyond &#8477;<sup>2</sup>, we recommend the free reduction by default, since it met its budget in every dimension within 2&nbsp;ms. The inner reductions, which keep the support inside the reachable set, are worth their cost only in low dimensions and with noise close to a truncated Gaussian.</p>
       </div>
       <div>
         <div class="table-scroll">
@@ -327,12 +327,12 @@
             <tbody>
               <tr class="hl"><td>Free (confidence parallelotope)</td><td class="num">20/20 everywhere</td><td class="num">1.10 / 13.9</td></tr>
               <tr><td>Outer (enclosing parallelotope)</td><td class="num">20/20 everywhere</td><td class="num">19 / 1.4&times;10<sup>12</sup></td></tr>
-              <tr><td>Inner (volume template)</td><td class="num">19 / 17 / 0 of 19</td><td class="num">&mdash;</td></tr>
-              <tr><td>Inner (mass template)</td><td class="num">19 / 19 / 18 of 19</td><td class="num">&mdash;</td></tr>
+              <tr><td>Inner (volume template)</td><td class="num">19 / 17 / 0 of 19</td><td class="num">not reported</td></tr>
+              <tr><td>Inner (mass template)</td><td class="num">19 / 19 / 18 of 19</td><td class="num">not reported</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="note">All entries are with truncated Gaussian noise. Volume is relative to the 99.9% confidence ellipsoid. The free reduction's budget is certified by the Gaussian correlation inequality because the supports are symmetric about the mean; the propagation itself (moment matching) carries no guarantee.</p>
+        <p class="note">All entries are with truncated Gaussian noise. Volume is relative to the 99.9% confidence ellipsoid. The free reduction's budget is certified by the Gaussian correlation inequality because the supports are symmetric about the mean, whereas the propagation itself (moment matching) has no guarantee.</p>
       </div>
     </article>
 
@@ -344,7 +344,7 @@
         <p>We use the system of Althoff et al. (2009), discretized over 250 steps, with the initial state and noise either truncated Gaussians (&plusmn;3&sigma;) or uniform. The unsafe events are <i>x</i><sub>2</sub> &le; &minus;1.5 and the tail <i>x</i><sub>2</sub> &le; &minus;2.5. A probabilistic zonotope adds a Gaussian to a zonotope whose points carry no distribution, and bounds a probability by the peak of its Gaussian part over that zonotope.</p>
         <ul>
           <li>With truncated Gaussian noise, the zonotent was inside the 99% Monte Carlo intervals at all but one of the 502 pairs of a step and an event, and the untruncated Gaussian agreed with it to within 10<sup>&minus;12</sup>. The probabilistic-zonotope bound was nearly as close, at most 0.017 above the estimate, but lay above the interval at 122 of the 251 steps.</li>
-          <li>With uniform noise, the zonotent's errors were at most 0.007, though it fell outside the intervals at 80 and 69 of the 251 steps (the untruncated Gaussian at 83 and 69), while the uniform initial box remained a large part of the state.</li>
+          <li>With uniform noise, the zonotent's errors were at most 0.007, though it fell outside the intervals at 80 and 69 of the 251 steps (the untruncated Gaussian at 83 and 69). These misses occurred while the uniform initial box was still a large part of the state.</li>
           <li>With uniform noise and the initial box as a set, the probabilistic-zonotope bound exceeded one at 39 steps. The box hull is the enclosing hull of least mass for the uniform initial state. With it, the bound was at most 0.89 against a largest Monte Carlo estimate of 0.38, and lay above the interval at every step.</li>
         </ul>
       </div>
@@ -358,7 +358,7 @@
             </tbody>
           </table>
         </div>
-        <p class="note">The hull of a probabilistic zonotope puts the peak density of its Gaussian part at every point of its zonotope, so its bound exceeds one, and enclosing the box removes this at the price of a loose bound. Against both baselines, the zonotent matches or improves on the probabilities and adds a compact support that bounds every reachable state.</p>
+        <p class="note">In the hull of a probabilistic zonotope, every point of the zonotope is assigned the peak density of the Gaussian part. This is why the bound can exceed one when the initial box is treated as a set. With the box hull, the bound stays below one but is loose. The zonotent's probabilities matched or improved on those of both baselines, and its compact support also bounds every reachable state.</p>
       </div>
     </article>
 
@@ -385,7 +385,7 @@
             </tbody>
           </table>
         </div>
-        <p class="note">The zonotent takes its accuracy from the exact mean and covariance, as the untruncated Gaussian does, and like the Gaussian it carries no guarantee, so its density serves the reduction, which needs it to choose the part of the support to discard. With uniform noise the inner reduction missed its budget, so it should run less often, keep more generators, or be replaced by the free reduction. The probabilities of Q2 and Q3 carry no guarantee, and Q4 and Q5 add guarantees.</p>
+        <p class="note">The zonotent is as accurate as the untruncated Gaussian because both have the exact mean and covariance. The advantage of the zonotent here is its reduced support, since we use the density to choose which part of the support to discard. With uniform noise, the inner reduction mostly missed its budget. In that case, one should reduce less often, keep more generators, or use the free reduction instead. The probabilities in Q2 and Q3 have no guarantee, so we turn to guaranteed bounds in Q4 and Q5.</p>
       </div>
     </article>
 
@@ -393,8 +393,8 @@
       <div>
         <p class="eyebrow">Q4</p>
         <h3>Narrow gap</h3>
-        <p class="q">Does the first-exit bound, with the reduced supports as the sets, certify for the true system a narrower gap than the exact reachable zonotope?</p>
-        <p>A 0.5&nbsp;m &times; 0.4&nbsp;m robot passes between two obstacles, and its tracking error follows the system of Q3 with smaller noise. Q3 estimates probabilities by moment-matched sums, which carry no guarantee, so here we instead propagate a Gaussian overbound and reduce its support after every step. The total mass that the reductions discard then bounds the probability that the true state ever leaves the reduced supports. Every reduction met its budget of &zeta; = 10<sup>&minus;3</sup> at every step up to <i>t</i> = 12, so each guaranteed bound on collision was 0.012.</p>
+        <p class="q">With the reduced supports as the sets, does the first-exit bound certify a narrower gap for the true system than the exact reachable zonotope does?</p>
+        <p>A 0.5&nbsp;m &times; 0.4&nbsp;m robot passes between two obstacles, and its tracking error follows the system of Q3 with smaller noise. In Q3, we estimated probabilities with moment-matched sums, which have no guarantee. Here, we instead propagate a Gaussian overbound and reduce its support after every step. The total mass that the reductions discard then bounds the probability that the true state ever leaves the reduced supports. Every reduction met its budget of &zeta; = 10<sup>&minus;3</sup> at every step up to <i>t</i> = 12, so each guaranteed bound on collision was 0.012.</p>
         <div class="kpis">
           <div class="kpi"><b>0.56&ndash;0.60&nbsp;m</b><span>gap certified by the reductions</span></div>
           <div class="kpi"><b>0.97&nbsp;m</b><span>exact reachable zonotope</span></div>
@@ -412,11 +412,11 @@
       <div>
         <p class="eyebrow">Q5</p>
         <h3>Sliding a cup of water</h3>
-        <p class="q">Is the first-passage bound accurate on a difficult model? When sliding an open cup of water at varying fill depth, does the zonotent bound accept faster slides than worst-case reachability without spilling, and does its slosh model agree with a fluid simulation?</p>
-        <p>Sloshing water is hard to predict, since its free surface moves nonlinearly and its natural frequency depends on the fill depth. The slosh model is a linear pendulum (cup radius 3.5&nbsp;cm, rim 10&nbsp;cm, fill depth 7.5&ndash;8.5&nbsp;cm unknown) with noisy initial slosh and acceleration error. Each method picks the shortest 40&nbsp;cm slide whose spill probability is at most <i>p</i><sub>max</sub>. As in Q4 and unlike in Q3, the bound holds for the true system, here the linear slosh model. Unlike in Q4, the sets are the states that do not spill rather than reduced supports, so the bound counts each trajectory only at the step where it first crosses the threshold. The bounded support serves instead to bound the effect of the unknown fill depth.</p>
+        <p class="q">Is the first-passage bound accurate on a difficult model? When an open cup of water slides at an unknown fill depth, can we choose faster slides with the zonotent bound than with worst-case reachability, and does the slosh model agree with a fluid simulation?</p>
+        <p>Sloshing water is hard to predict, since its free surface moves nonlinearly and its natural frequency depends on the fill depth. The slosh model is a linear pendulum (cup radius 3.5&nbsp;cm, rim 10&nbsp;cm, fill depth 7.5&ndash;8.5&nbsp;cm unknown) with noisy initial slosh and acceleration error. With each method, we pick the shortest 40&nbsp;cm slide whose spill probability is at most <i>p</i><sub>max</sub>. As in Q4 and unlike in Q3, the bound holds for the true system, here the linear slosh model. Unlike in Q4, the sets are the states that do not spill rather than reduced supports, so the bound counts each trajectory only at the step where it first crosses the threshold. We instead use the bounded support to bound the effect of the unknown fill depth.</p>
         <ul>
           <li>The zonotent bound was at least the Monte Carlo estimate for all 282 plans, by a factor of 1.6 to 2.5 where the estimate lay between 10<sup>&minus;3</sup> and 0.1 (0.0088 against 0.0037 for the MJ plan at <i>p</i><sub>max</sub> = 0.01). The union bound in place of the first-passage bound would have been 2.4 times larger.</li>
-          <li><strong>Worst-case reachability accepted no plan</strong>, since its support reached at least 3.0 times the threshold. Slides of 0.83 and 0.77&nbsp;s are the fastest that keep the noise-free model below the rim at 8&nbsp;cm. They spilled with probabilities of 0.9999 and 1.0 at 8.5&nbsp;cm.</li>
+          <li><strong>With worst-case reachability, no slide was acceptable</strong>, since the support reached at least 3.0 times the threshold. Slides of 0.83 and 0.77&nbsp;s are the fastest that keep the noise-free model below the rim at 8&nbsp;cm. They spilled with probabilities of 0.9999 and 1.0 at 8.5&nbsp;cm.</li>
           <li>In 3D Basilisk fluid simulations on 1.25&nbsp;mm cells, the model agreed on whether the water rose above the rim in 27 of 30 runs, with first crossings within 0.016&nbsp;s. In the other three, the modeled peak lay 0.4 to 2.4&nbsp;mm below the rim margin, so the longest slide that rose above the rim was at most 0.04&nbsp;s longer in the simulation. All 33 runs on 2.5&nbsp;mm cells agreed.</li>
         </ul>
         <div class="table-scroll">
@@ -431,7 +431,7 @@
             </tbody>
           </table>
         </div>
-        <p class="note">The table gives slide durations for minimum-jerk (MJ) plans. The bound is guaranteed only in the linear model. Its gain over the Gaussian tail bound comes from counting only the first crossing.</p>
+        <p class="note">The table gives slide durations for minimum-jerk (MJ) plans. The bound is guaranteed only in the linear model. The slides are shorter than with the Gaussian tail bound because each trajectory is counted only at its first crossing.</p>
       </div>
       <div>
         <figure style="margin-top:0">
