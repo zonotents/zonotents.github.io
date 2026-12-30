@@ -87,6 +87,17 @@ p { margin: 0 0 1rem; }
 .note { font-family: var(--font-ui); font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
 .eyebrow { font-family: var(--font-ui); font-size: 0.78rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.4rem; }
 
+/* collapsible text: the key idea stays visible, the longer text is closed by default */
+details.more, details.define { margin: 0 0 1.25rem; }
+details > summary { font-family: var(--font-ui); font-size: 0.9rem; font-weight: 500; color: var(--accent); cursor: pointer; padding: 0.5rem 0; width: fit-content; }
+details > summary:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+details.more > summary::after { content: "Click for more"; }
+details.more[open] > summary::after { content: "Click for less"; }
+details[open] > summary { margin-bottom: 0.4rem; }
+details.define[open] { border-left: 3px solid var(--rule); padding-left: 1rem; }
+ul.key { padding-left: 1.25rem; margin: 0 0 1rem; }
+ul.key li { margin: 0 0 0.7rem; }
+
 figure { margin: 1.75rem 0; }
 figure img, figure video { display: block; width: 100%; height: auto; }
 .paper-fig { background: #ffffff; border: 1px solid var(--rule); border-radius: var(--radius); padding: 0.75rem; }
@@ -183,7 +194,7 @@ nav.toc .wrap { align-items: center; }
   .demo { grid-template-columns: 1fr; }
   .demo .stage { border-right: 0; border-bottom: 1px solid var(--rule); min-height: 0; }
   .demo canvas { min-height: 0; aspect-ratio: 1 / 1; }
-  .exp { grid-template-columns: 1fr; gap: 1rem; }
+  .exp { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   body { font-size: 1.06rem; }
   header.hero { padding-top: 3rem; }
 }
